@@ -1,0 +1,130 @@
+/* =========================================================
+   EXPEDIFISH - CONTACT PAGE STYLING
+   ========================================================= */
+
+/* Header (dipertahankan seperti sebelumnya) */
+@media screen and (max-width: 1050px) {
+  .main-header .logo { padding-left: 30px!important; }
+  .main-menu { padding-right: 30px!important; }
+  .main-menu li { margin-left: 5px!important; }
+}
+
+.main-header {
+  background-color: rgba(22,34,57,0.95);
+  height: 80px;
+  position: fixed;
+  z-index: 12;
+  width: 100%;
+  top: 0;
+}
+
+.main-header .logo {
+  float: left;
+  line-height: 80px;
+  padding-left: 60px;
+}
+
+.main-header .logo a {
+  font-size: 36px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff;
+}
+
+.main-header .logo a em {
+  font-style: normal;
+  color: #f5a425;
+}
+
+.main-menu {
+  float: right;
+  padding-right: 60px;
+}
+
+.main-menu li {
+  display: inline-block;
+  line-height: 79px;
+  margin-left: 15px;
+  position: relative;
+}
+
+.main-menu li a {
+  padding: 10px 15px;
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid transparent;
+  transition: all 0.5s;
+}
+
+.main-menu li:hover a,
+.main-menu li a.active {
+  border: 2px solid #f5a425;
+}
+
+/* =========================================================
+   Contact Page Style
+   ========================================================= */
+
+body {
+  background: linear-gradient(180deg, #1871b1, #2c333a);
+  color: #fff;
+  font-family: 'Archivo', sans-serif;
+  padding-top: 100px;
+}
+
+/* Contact Section */
+.contact-section {
+  padding: 80px 0;
+}
+
+.contact-card {
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.contact-card input,
+.contact-card textarea {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+}
+
+.contact-card input::placeholder,
+.contact-card textarea::placeholder {
+  color: #ddd;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+  background: rgba(255,255,255,0.25);
+  outline: none;
+  box-shadow: 0 0 5px #f5a425;
+}
+
+/* Map Widget */
+.map-widget iframe {
+  filter: grayscale(40%) brightness(0.9);
+  transition: filter 0.3s ease;
+}
+
+.map-widget:hover iframe {
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Footer */
+footer {
+  background-color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+  color: #ccc;
+}

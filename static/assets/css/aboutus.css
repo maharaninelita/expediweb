@@ -1,0 +1,291 @@
+/* =========================================================
+   EXPEDIFISH - ABOUT US PAGE STYLING (WIDGET VERSION)
+   DENGAN ANIMASI TEMA KELAUTAN
+   ========================================================= */
+
+/* ================= GLOBAL ================= */
+body {
+  background: linear-gradient(180deg, #2e6892, #234d77);
+  color: #ffffff;
+  font-family: 'Archivo', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- Efek Ombak Lembut di Latar Belakang --- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.07) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  animation: waveFlow 12s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- Efek Gelembung Naik --- */
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle 6px at 20% 90%, rgba(255,255,255,0.2) 40%, transparent 60%),
+    radial-gradient(circle 8px at 50% 100%, rgba(255,255,255,0.25) 40%, transparent 60%),
+    radial-gradient(circle 4px at 80% 95%, rgba(255,255,255,0.15) 40%, transparent 60%);
+  animation: bubblesUp 15s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ================= HEADER (DIPERTAHANKAN DARI NAVIGASI UTAMA) ================= */
+@media screen and (max-width: 1050px) {
+  .main-header .logo {
+      padding-left: 30px!important;
+  }
+
+  .main-menu {
+      padding-right: 30px!important;
+  }
+
+  .main-menu li {
+      margin-left: 5px!important;
+  }
+}
+
+.main-header {
+  background-color: rgba(22,34,57,0.95);
+  height: 80px;
+  position: fixed;
+  z-index: 12;
+  width: 100%;
+  top: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.main-header .logo {
+  float: left;
+  line-height: 80px;
+  padding-left: 60px;
+}
+
+.main-header .logo a {
+  font-size: 36px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff;
+}
+
+.main-header .logo a em {
+  font-style: normal;
+  color: #f5a425;
+}
+
+.main-menu {
+  float: right;
+  padding-right: 60px;
+}
+
+.main-menu li {
+  display: inline-block;
+  line-height: 79px;
+  margin-left: 15px;
+  position: relative;
+}
+
+.main-menu li a {
+  padding: 10px 15px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid transparent;
+  transition: all 0.5s;
+}
+
+.main-menu li:hover a,
+.main-menu li a.active {
+  border: 2px solid #f5a425;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-section {
+  padding: 140px 0 80px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.about-section h2 {
+  font-weight: 700;
+  font-size: 42px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #fff, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-section p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 850px;
+  margin: 15px auto;
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+/* ================= TEAM SECTION ================= */
+.team-section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.team-section h2 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  background: linear-gradient(90deg, #fff, #fff01e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.team-member {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin-bottom: 40px;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(0, 100, 255, 0.15);
+  backdrop-filter: blur(8px);
+  animation: floatCard 7s ease-in-out infinite alternate;
+}
+
+.team-member:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 150, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.team-member img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  transition: transform 0.3s;
+  margin-bottom: 15px;
+}
+
+.team-member img:hover {
+  transform: scale(1.1);
+}
+
+.team-member h4 {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.team-member p {
+  font-size: 14px;
+  color: #b3d9ff;
+  margin-top: 5px;
+}
+
+/* Responsive grid */
+@media (min-width: 768px) {
+  .team-section .row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .team-member {
+    flex: 1 1 250px;
+    max-width: 280px;
+  }
+}
+
+/* ================= BACK BUTTON ================= */
+.back-btn {
+  margin-top: 60px;
+}
+
+.back-btn a {
+  background: linear-gradient(90deg, #00b7ff, #0066cc);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 100, 255, 0.3);
+}
+
+.back-btn a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 150, 255, 0.5);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background-color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  padding: 25px;
+  color: #ccc;
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+/* ================= ANIMASI ================= */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-section,
+.team-section {
+  animation: fadeUp 1.2s ease;
+}
+
+/* Efek Ombak */
+@keyframes waveFlow {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  100% { transform: translateX(-100px) translateY(40px) rotate(3deg); }
+}
+
+/* Efek Gelembung */
+@keyframes bubblesUp {
+  0% { background-position: 0 100%, 50% 100%, 80% 100%; }
+  100% { background-position: 0 0%, 50% 0%, 80% 0%; }
+}
+
+/* Animasi lembut untuk kartu */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}

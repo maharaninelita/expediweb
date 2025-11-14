@@ -1,0 +1,411 @@
+body {
+  background: #003b6f; /* biru gelap */
+  color: #fff;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+
+h1 {
+  font-size: 2em;
+  margin-top: 20px;
+}
+
+canvas {
+  border: 5px solid white;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+}
+
+.chart-container {
+  width: 80%;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* 🧁 POP-UP LUCU */
+.popup {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  color: #01579b;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 20px;
+  padding: 15px 25px;
+  border-radius: 25px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.8);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hidden {
+  display: none;
+}
+
+/* =============================== */
+/* 🌊 FIX NAVBAR UNTUK GAME.HTML */
+/* =============================== */
+
+.game-navbar {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+  padding: 12px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+.game-navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.game-navbar ul li a {
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.game-navbar ul li a:hover {
+  color: #ffd700;
+  transform: scale(1.1);
+}
+
+/* Memberi jarak agar canvas tidak tertutup navbar */
+body.game-page {
+  padding-top: 80px;
+}
+
+
+/* ========================================================= */
+/*  NAVBAR GAME — IDENTIK DENGAN INDEX, TAPI FIXED & RAPIH  */
+/* ========================================================= */
+
+.game-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 40px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-navbar .logo a {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+}
+
+.game-navbar .main-nav .main-menu {
+  display: flex;
+  gap: 15px;     /* dari 35px → 20px */
+  flex-wrap: nowrap;  /* mencegah item mendorong keluar layar */
+}
+
+
+.game-navbar .main-nav .main-menu li a {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.game-navbar .main-nav .main-menu li a:hover {
+  color: #f5a425;
+}
+
+/* Agar game & grafik tidak ketutupan navbar */
+body.game-page {
+  padding-top: 100px;
+}
+
+/* Mobile tetap pakai menu bawaan template */
+@media (max-width: 991px) {
+  .game-navbar {
+    padding: 15px 25px;
+  }
+}
+
+/* Warna logo sama seperti index.html */
+.game-navbar .logo a em {
+  color: #f5a425 !important; /* oranye */
+}
+
+.game-navbar .logo a span,
+.game-navbar .logo a {
+  color: white !important;   /* teks Fish */
+}
+
+/* ========================== */
+/* FIX NAVBAR KEPOTONG DI GAME.HTML */
+/* ========================== */
+
+/* Biar navbar selalu muat 100% tanpa melebihi layar */
+.game-navbar,
+.main-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+/* Nav list tidak boleh melebar */
+.main-header .main-nav .main-menu {
+    display: flex !important;
+    gap: 20px !important;
+    padding-right: 20px;   /* cegah menempel di tepi kanan */
+    padding-left: 20px;
+    white-space: nowrap;   /* cegah turun baris */
+}
+
+/* Biar list tidak terdorong ke kanan */
+.main-header .main-nav {
+    right: 0 !important;
+    left: auto !important;
+    width: auto !important;
+}
+
+/* Menu-link (icon bar) disembunyikan karena kamu tidak pakai mobile mode */
+.menu-link {
+    display: none !important;
+}
+
+/* =============================== */
+/* FIX NAVBAR TERPOTONG DI GAME.HTML */
+/* =============================== */
+
+/* Pastikan header tidak terdorong ke kanan */
+.main-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    overflow: visible !important;
+}
+
+/* FIX utama: Hapus offset bawaan templatemo */
+.main-header .main-nav {
+    position: absolute;
+    right: 0 !important;
+    left: auto !important;
+    width: auto !important;
+    margin-right: 0 !important;
+}
+
+/* Cegah menu melebar */
+.main-header .main-menu {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center;
+    gap: 22px !important;
+    white-space: nowrap;
+    padding-right: 25px !important;
+}
+
+/* Logo tetap kiri, tidak terdorong */
+.main-header .logo {
+    margin-left: 25px !important;
+}
+
+/* Hilangkan menu-link karena kamu tidak pakai mobile nav */
+.menu-link {
+    display: none !important;
+}
+
+/* =====================================================
+   FIX NAVBAR TERPOTONG / MELEBAR DI GAME.HTML & INDEX
+   ===================================================== */
+
+/* Override spesifik dan paling kuat */
+header.main-header {
+    width: 100% !important;
+    padding: 0 20px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* LOGO */
+header.main-header .logo {
+    margin: 0 !important;
+    padding-left: 5px !important;
+}
+
+header.main-header .logo a {
+    color: white !important;
+    font-weight: 700 !important;
+}
+
+header.main-header .logo a em {
+    color: #f5a425 !important;  /* oranye seperti index */
+}
+
+/* NAV */
+header.main-header .main-nav {
+    position: static !important;  /* FIX utama — tidak lagi absolute/right offset */
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+/* UL */
+header.main-header .main-menu {
+    display: flex !important;
+    gap: 22px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;  
+}
+
+/* LI */
+header.main-header .main-menu li {
+    list-style: none !important;
+}
+
+/* Links */
+header.main-header .main-menu li a {
+    color: white !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    font-size: 18px !important;
+}
+
+/* Hilangkan burger menu */
+header.main-header .menu-link {
+    display: none !important;
+}
+
+/* ==================================================================
+   FIX: NAVBAR TERLALU MENYEMPIT / TIDAK MELEBAR KE BAWAH DI GAME.HTML
+   ================================================================== */
+
+/* Tinggi navbar dibuat stabil seperti index.html */
+header.main-header {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+    min-height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Area sekitar canvas diberi background biru gelap */
+canvas {
+    background: #003b6f; /* biru gelap mirip navbar */
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.game-area {
+  background: #003d66;
+  width: 100%;
+  padding: 40px 0;
+}
+
+/* ============================
+   NAVBAR BARU (Seperti Screenshot)
+   ============================ */
+
+header.main-header,
+.game-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+
+    background: #0d1b2e !important;   /* biru gelap solid */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 40px !important;
+    margin: 0 !important;
+    z-index: 9999;
+}
+
+/* LOGO */
+header.main-header .logo a {
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+header.main-header .logo a em {
+    color: #f5a425 !important; /* kuning seperti screenshot */
+}
+
+header.main-header .logo a {
+    color: white !important;
+}
+
+/* MENU */
+header.main-header .main-menu {
+    display: flex;
+    gap: 45px;     /* jarak antar menu */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header.main-header .main-menu li a {
+    font-size: 16px;
+    font-weight: 700;
+    color: white !important;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+header.main-header .main-menu li a:hover {
+    color: #f5a425 !important;
+}
+
+/* Hide burger menu (mobile icon) */
+.menu-link {
+    display: none !important;
+}
+
+/* Tambahkan offset agar konten tidak tertimpa navbar */
+body.game-page {
+    padding-top: 90px !important;
+}

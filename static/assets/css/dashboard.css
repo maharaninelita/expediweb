@@ -1,0 +1,255 @@
+/* =========================================================
+   EXPEDIFISH DASHBOARD - FULL CSS (HEADER, FOOTER, DASHBOARD)
+   ========================================================= */
+
+/* GOOGLE FONT */
+@import url("https://fonts.googleapis.com/css?family=Archivo:300,400,600,700");
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(160deg, #001f3f, #003f7f);
+  font-family: "Archivo", sans-serif;
+  color: #fff;
+  min-height: 100vh;
+}
+
+
+
+/* =========================================================
+   HEADER / NAVBAR (DIAMBIL DARI NAVIGASI UTAMA)
+   ========================================================= */
+
+@media screen and (max-width: 1050px) {
+  .main-header .logo {
+    padding-left: 30px !important;
+  }
+
+  .main-menu {
+    padding-right: 30px !important;
+  }
+
+  .main-menu li {
+    margin-left: 5px !important;
+  }
+}
+
+.main-header {
+  background-color: rgba(22, 34, 57, 0.95);
+  height: 80px;
+  position: fixed;
+  z-index: 12;
+  width: 100%;
+  top: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.main-header .logo {
+  float: left;
+  line-height: 80px;
+  padding-left: 60px;
+}
+
+.main-header .logo a {
+  font-size: 36px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff;
+}
+
+.main-header .logo a em {
+  font-style: normal;
+  color: #f5a425;
+}
+
+.main-menu {
+  float: right;
+  padding-right: 60px;
+}
+
+.main-menu li {
+  display: inline-block;
+  line-height: 79px;
+  margin-left: 15px;
+  position: relative;
+}
+
+.main-menu li a {
+  padding: 10px 15px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid transparent;
+  transition: all 0.5s;
+}
+
+.main-menu li:hover a,
+.main-menu li a.active {
+  border: 2px solid #f5a425;
+}
+
+
+
+/* =========================================================
+   ABOUT / TITLE SECTION (ATAS DASHBOARD)
+   ========================================================= */
+
+.about-section {
+  padding: 140px 0 80px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  background: linear-gradient(160deg, #001f3f, #002f6c);
+}
+
+.about-section h2 {
+  font-weight: 700;
+  font-size: 42px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ffffff, #f7cb4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-section p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 850px;
+  margin: 20px auto;
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+
+
+/* =========================================================
+   DASHBOARD STATISTIC WIDGET CARDS
+   ========================================================= */
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s;
+  height: 115px;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-card .icon {
+  font-size: 35px;
+  color: white;
+}
+
+.gradient-blue {
+  background: linear-gradient(45deg, #007bff, #00c6ff);
+}
+
+.gradient-cyan {
+  background: linear-gradient(45deg, #06b6d4, #3b82f6);
+}
+
+.gradient-green {
+  background: linear-gradient(45deg, #16a34a, #22c55e);
+}
+
+.gradient-yellow {
+  background: linear-gradient(45deg, #eab308, #facc15);
+}
+
+
+
+/* =========================================================
+   CHARTS & MAP CARDS (GLASS EFFECT)
+   ========================================================= */
+
+.card.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 100, 255, 0.25);
+}
+
+.card.glass h5 {
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+
+
+/* =========================================================
+   TABLE STYLE
+   ========================================================= */
+
+.table-dark {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.table-dark thead th {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  color: #f5a425 !important;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.table-dark tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+  background-color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  padding: 25px;
+  color: #ccc;
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE FIXES
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .stat-card {
+    text-align: center;
+    justify-content: center;
+    height: auto;
+    padding: 18px;
+  }
+
+  .stat-card .icon {
+    font-size: 28px;
+  }
+
+  .main-menu {
+    display: none;
+  }
+}

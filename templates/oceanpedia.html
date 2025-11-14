@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OceanPedia</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/oceanpedia.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==== HEADER ==== -->
+<header class="main-header">
+  <div class="logo">
+    <a href="/"><em>EXPEDI</em>FISH</a>
+  </div>
+
+  <nav class="main-nav">
+    <ul class="main-menu">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About Us</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/oceanpedia" class="active">OceanPedia</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- ==== HERO ==== -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>OCEANPEDIA</h1>
+      <p>MARI JELAJAHI KEANEKARAGAMAN JENIS IKAN DAN ALAT TANGKAP</p>
+    </div>
+  </section>
+
+  <!-- ==== JENIS IKAN ==== -->
+  <section class="fish-section">
+    <h2>JENIS TANGKAPAN UTAMA</h2>
+    <div class="fish-grid" id="fishGrid"></div>
+  </section>
+
+  <!-- ==== ALAT TANGKAP ==== -->
+  <section class="tools-section">
+    <h2>JENIS ALAT TANGKAP</h2>
+    <div class="tools-grid" id="toolsGrid"></div>
+  </section>
+
+  <!-- ==== CHATBOT ==== -->
+  <div class="chatbot">
+    <div class="chat-header" onclick="toggleChat()">💬 OceanBot</div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">Halo! Saya OceanBot <br>Tanya tentang ikan, alat tangkap, atau laut Indonesia!</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()">Kirim</button>
+    </div>
+  </div>
+
+<script>
+/* ====== DATA IKAN & ALAT TANGKAP (PAKAI FLASK STATIC) ====== */
+const DATA = {
+  ikan: [
+    { nama: "Tongkol", ilmiah: "Euthynnus affinis", gambar: "{{ url_for('static', filename='assets/images/ikan/tongkol.png') }}" },
+    { nama: "Selanget", ilmiah: "Anodontostoma chacunda", gambar: "{{ url_for('static', filename='assets/images/ikan/selanget.png') }}" },
+    { nama: "Semar", ilmiah: "Mene maculata",  gambar: "{{ url_for('static', filename='assets/images/ikan/semar.png') }}" },
+    { nama: "Kembung", ilmiah: "Rastrelliger spp.", gambar: "{{ url_for('static', filename='assets/images/ikan/kembung.png') }}" },
+    { nama: "Selar", ilmiah: "Selaroides leptolepis", gambar: "{{ url_for('static', filename='assets/images/ikan/selar.png') }}" },
+    { nama: "Lemuru", ilmiah: "Sardinella lemuru", gambar: "{{ url_for('static', filename='assets/images/ikan/lemuru.png') }}" },
+    { nama: "Layang", ilmiah: "Decapterus russelli", gambar: "{{ url_for('static', filename='assets/images/ikan/layang.png') }}" },
+    { nama: "Tembang", ilmiah: "Sardinella fimbriata", gambar: "{{ url_for('static', filename='assets/images/ikan/tembang.png') }}" }
+  ],
+
+  alat: [
+    { nama: "Purse Seine", gambar: "{{ url_for('static', filename='assets/images/alat/purseine.png') }}" },
+    { nama: "Handline", gambar: "{{ url_for('static', filename='assets/images/alat/handline.png') }}" },
+    { nama: "Gillnet", gambar: "{{ url_for('static', filename='assets/images/alat/gillnet.png') }}" },
+    { nama: "Fish Trap", gambar: "{{ url_for('static', filename='assets/images/alat/fishtrap.png') }}" },
+    { nama: "Payang", gambar: "{{ url_for('static', filename='assets/images/alat/payang.png') }}" },
+    { nama: "Bottom Longline", gambar: "{{ url_for('static', filename='assets/images/alat/bottomlongline.png') }}" }
+  ]
+};
+
+/* ====== RENDER IKAN ====== */
+const fishGrid = document.getElementById("fishGrid");
+DATA.ikan.forEach(f => {
+  const card = document.createElement("div");
+  card.className = "fish-card";
+  card.innerHTML = `
+    <img src="${f.gambar}" alt="${f.nama}">
+    <h3>${f.nama}</h3>
+    <p><em>${f.ilmiah}</em></p>
+  `;
+  fishGrid.appendChild(card);
+});
+
+/* ====== RENDER ALAT ====== */
+const toolsGrid = document.getElementById("toolsGrid");
+DATA.alat.forEach(a => {
+  const card = document.createElement("div");
+  card.className = "tool-card";
+  card.innerHTML = `
+    <img src="${a.gambar}" alt="${a.nama}">
+    <p>${a.nama}</p>
+  `;
+  toolsGrid.appendChild(card);
+});
+
+/* ====== CHATBOT ====== */
+const chatBody = document.getElementById("chatBody");
+
+function toggleChat() {
+  document.querySelector(".chatbot").classList.toggle("open");
+}
+
+function sendMsg() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  chatBody.innerHTML += `<div class='user-msg'>${text}</div>`;
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  setTimeout(() => {
+    const reply = getLocalResponse(text);
+    chatBody.innerHTML += `<div class='bot-msg'>${reply}</div>`;
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }, 400);
+}
+
+function getLocalResponse(msg) {
+  msg = msg.toLowerCase();
+
+  if (msg.includes("halo") || msg.includes("hai"))
+    return "Halo! Saya OceanBot 🌊";
+
+  if (msg.includes("ikan")) {
+    const f = DATA.ikan[Math.floor(Math.random() * DATA.ikan.length)];
+    return `Contoh ikan: <b>${f.nama}</b> (<em>${f.ilmiah}</em>).`;
+  }
+
+  if (msg.includes("alat"))
+    return `Alat tangkap umum: <b>${DATA.alat[Math.floor(Math.random() * DATA.alat.length)].nama}</b>.`;
+
+  if (msg.includes("laut"))
+    return "Laut Indonesia sangat kaya dan indah! 🐠✨";
+
+  if (msg.includes("terima kasih"))
+    return "Sama-sama 💙";
+
+  return "Aku belum tahu jawabannya, tapi kita bisa belajar bareng! 🌊";
+}
+</script>
+
+</body>
+</html>

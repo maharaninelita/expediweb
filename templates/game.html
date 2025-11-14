@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Expedifish EduGame - Simulasi Penangkapan Ikan Berkelanjutan" />
+    <meta name="author" content="NELITA, NAIRA, VINSA" />
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+
+    <title>ExpediFish | EduGames</title>
+
+    <!-- Original template CSS (gunakan static/) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/owl.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/lightbox.css') }}">
+
+    <!-- Game CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="game-page">
+
+<!-- HEADER -->
+<header class="main-header clearfix game-navbar" role="header">
+    <div class="logo">
+        <a href="/"><em>Expedi</em>Fish</a>
+    </div>
+
+    <a href="#menu" class="menu-link"><i class="fa fa-bars"></i></a>
+
+    <nav id="menu" class="main-nav" role="navigation">
+        <ul class="main-menu">
+            <li><a href="/">Menu</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- BANNER -->
+<section class="section main-banner game-banner" id="top" data-section="section1">
+    <div class="video-overlay header-text">
+        <div class="caption">
+            <h6>🎣 EduGames - Simulasi Penangkapan Ikan Berkelanjutan 🌊</h6>
+        </div>
+    </div>
+</section>
+
+<!-- GAME SECTION -->
+<section class="section game-section">
+    <div class="container">
+        <h2>Mainkan Game & Pelajari Konsep MSY</h2>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- Tombol alat tangkap -->
+        <div class="gear-buttons">
+            <button class="btn" onclick="selectGear('pancing')">🎣 Pancing</button>
+            <button class="btn" onclick="selectGear('gillnet')">🕸 Gillnet</button>
+            <button class="btn" onclick="selectGear('trawl')">⚙️ Trawl</button>
+        </div>
+
+        <!-- Grafik MSY -->
+        <div class="chart-container">
+            <h3>📊 Grafik Maximum Sustainable Yield (MSY)</h3>
+            <canvas id="msyChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- POPUP -->
+<div id="popup" class="popup hidden">
+    🐠 Pesan edukatif akan muncul di sini 🎓
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <p>
+                    <i class="fa fa-copyright"></i>
+                    ExpediFish, ASIK Vol.V 2025 | 
+                    Design: NELITA, NAIRA, VINSA <br>
+                    UNIVERSITAS PENDIDIKAN INDONESIA - SISTEM INFORMASI KELAUTAN
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- TEMPLATE JS (pakai url_for) -->
+<script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+<script src="{{ url_for('static', filename='assets/js/isotope.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/owl-carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/lightbox.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/tabs.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/video.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/slick-slider.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+
+<!-- Game Scripts -->
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+
+</body>
+</html>

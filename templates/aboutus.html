@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Tentang Aplikasi Expedifish">
+  <meta name="author" content="Expedifish Team">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+  <title>About Us | Expedifish</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/owl.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/lightbox.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/aboutus.css') }}">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="main-header clearfix" role="header">
+    <div class="logo">
+      <a href="{{ url_for('index') }}"><em>Expedi</em>Fish</a>
+    </div>
+    <a href="#menu" class="menu-link"><i class="fa fa-bars"></i></a>
+    <nav id="menu" class="main-nav" role="navigation">
+      <ul class="main-menu">
+        <li><a href="{{ url_for('index') }}#section1">Menu</a></li>
+        <li class="active"><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="container">
+      <h2>Tentang Expedifish</h2>
+      <p>
+        <strong>Expedifish</strong> adalah platform edukatif dan informatif berbasis web yang berfokus pada dunia
+        perikanan dan kelautan. Kami menggabungkan teknologi, edukasi, dan eksplorasi untuk menciptakan pengalaman
+        belajar yang interaktif dan menyenangkan bagi pengguna dari berbagai kalangan.
+      </p>
+      <p>
+        Melalui Expedifish, pengguna dapat mempelajari jenis ikan, alat tangkap, data perikanan, hingga bermain
+        edugames yang memperkenalkan konsep ekosistem laut dan keberlanjutan sumber daya perikanan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <h2>OUR TEAM</h2>
+      <div class="row">
+        <div class="col-md-4 team-member">
+          <img src="{{ url_for('static', filename='assets/images/alat/team/17.png') }}" alt="Member 1">
+          <h4>Naira Maisye</h4>
+          <p>Project Leader</p>
+        </div>
+
+        <div class="col-md-4 team-member">
+          <img src="{{ url_for('static', filename='assets/images/alat/team/16.png') }}" alt="Member 2">
+          <h4>Nelita Maharani</h4>
+          <p>Front-End Developer</p>
+        </div>
+
+        <div class="col-md-4 team-member">
+          <img src="{{ url_for('static', filename='assets/images/alat/team/18.png') }}" alt="Member 3">
+          <h4>Vinsa Qatrunnada</h4>
+          <p>Data Analyst & Researcher</p>
+        </div>
+      </div>
+
+      <div class="back-btn">
+        <a href="{{ url_for('index') }}">Menu Utama</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Expedifish Team | Sistem Informasi Kelautan</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/owl.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/lightbox.js') }}"></script>
+
+</body>
+</html>
